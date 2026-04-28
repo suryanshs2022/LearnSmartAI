@@ -1,0 +1,11 @@
+topic,difficulty,question
+Algebra,Easy,Solve x + 5 = 10
+Algebra,Easy,Solve 2x = 6
+Algebra,Medium,Solve x^2 - 4 = 0
+Algebra,Hard,Solve quadratic equation x^2 + 5x + 6 = 0
+Geometry,Easy,Find area of square with side 4
+Geometry,Medium,Find area of triangle
+Geometry,Hard,Find volume of cylinder
+Trigonometry,Easy,Find sin(30)
+Trigonometry,Medium,Find cos(60)
+Trigonometry,Hard,Solve tan(x)=1

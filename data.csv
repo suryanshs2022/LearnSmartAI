@@ -1,0 +1,5 @@
+student_id,topic,marks_obtained,total_marks,time_taken
+1,Algebra,30,50,40
+1,Geometry,45,50,35
+2,Algebra,20,50,50
+2,Trigonometry,25,50,45

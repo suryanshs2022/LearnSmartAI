@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LearnSmart AI</title>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+            text-align: center;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        form {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 320px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        input, select, button {
+            width: 90%;
+            padding: 10px;
+            margin: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        #result {
+            margin-top: 20px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            background: #e9f2ff;
+            margin: 5px;
+            padding: 8px;
+            border-radius: 5px;
+        }
+
+        canvas {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>LearnSmart AI Recommendation System</h1>
+
+    <form id="form">
+        <label>Marks Obtained:</label><br>
+        <input type="number" id="marks" required><br>
+
+        <label>Time Taken:</label><br>
+        <input type="number" id="time" required><br>
+
+        <label>Select Topic:</label><br>
+        <select id="topic">
+            <option>Algebra</option>
+            <option>Geometry</option>
+            <option>Trigonometry</option>
+        </select><br>
+
+        <button type="submit">Get Recommendation</button>
+    </form>
+
+    <div id="result">
+        <h2 id="level"></h2>
+        <ul id="questions"></ul>
+    </div>
+
+    <!-- Chart -->
+    <canvas id="chart" width="300" height="200"></canvas>
+
+    <script>
+        let chart;
+
+        document.getElementById("form").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            let marks = document.getElementById("marks").value;
+            let time = document.getElementById("time").value;
+            let topic = document.getElementById("topic").value;
+
+            fetch('/recommend', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    marks: marks,
+                    time: time,
+                    topic: topic
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                // Show level
+                document.getElementById("level").innerText = "Level: " + data.level;
+
+                // Show questions
+                let qList = document.getElementById("questions");
+                qList.innerHTML = "";
+
+                data.questions.forEach(q => {
+                    let li = document.createElement("li");
+                    li.innerText = q;
+                    qList.appendChild(li);
+                });
+
+                // Create chart
+                if (chart) {
+                    chart.destroy();
+                }
+
+                let ctx = document.getElementById('chart').getContext('2d');
+
+                chart = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Marks', 'Time'],
+                        datasets: [{
+                            label: 'Performance',
+                            data: [marks, time]
+                        }]
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
